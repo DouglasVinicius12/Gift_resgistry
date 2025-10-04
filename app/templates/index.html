@@ -2,8 +2,34 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Lista de presentes para o chá de casa nova de Douglas e Julia. Escolha um presente especial!">
+    <meta name="keywords" content="chá de casa nova, presentes, lista de presentes, Douglas, Julia">
+    <meta name="author" content="Douglas e Julia">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#8b7d6b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Lista de Presentes">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lista de Presentes - Chá de Casa Nova">
+    <meta property="og:description" content="Escolha um presente especial para Douglas e Julia!">
+    <meta property="og:site_name" content="Lista de Presentes">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:title" content="Lista de Presentes - Chá de Casa Nova">
+    <meta property="twitter:description" content="Escolha um presente especial para Douglas e Julia!">
+    
     <title>Lista de Presentes - Chá de Casa Nova</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/static/manifest.json">
+    
     <style>
         * {
             margin: 0;
@@ -60,6 +86,26 @@
             border-radius: 20px;
             display: inline-block;
             margin-top: 10px;
+        }
+        
+        .back-btn {
+            color: #f5f1eb;
+            text-decoration: none;
+            position: absolute;
+            left: 30px;
+            top: 30px;
+            font-size: 1.2em;
+            font-weight: 300;
+            padding: 8px 16px;
+            background: rgba(245, 241, 235, 0.2);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .back-btn:hover {
+            background: rgba(245, 241, 235, 0.3);
+            transform: translateX(-2px);
         }
         
         .gifts-grid {
@@ -165,6 +211,8 @@
             align-items: center; 
             z-index: 1000;
             backdrop-filter: blur(5px);
+            padding: 20px;
+            box-sizing: border-box;
         }
         
         #popup-content { 
@@ -174,8 +222,23 @@
             box-shadow: 0 25px 60px rgba(90, 79, 63, 0.3);
             text-align: center;
             max-width: 420px;
-            width: 90%;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
             border: 2px solid rgba(212, 196, 168, 0.3);
+            position: relative;
+            animation: popupSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes popupSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
         
         #popup-content h3 {
@@ -195,12 +258,21 @@
             transition: all 0.3s ease;
             background: #faf8f5;
             color: #5a4f3f;
+            box-sizing: border-box;
+            -webkit-appearance: none;
+            appearance: none;
         }
         
         #popup-content input:focus {
             outline: none;
             border-color: #8b7d6b;
             box-shadow: 0 0 0 3px rgba(139, 125, 107, 0.1);
+            transform: scale(1.02);
+        }
+        
+        #popup-content input::placeholder {
+            color: #8b7d6b;
+            opacity: 0.7;
         }
         
         .popup-buttons {
@@ -252,15 +324,74 @@
             opacity: 0.8;
         }
         
+        /* Tablet */
         @media (max-width: 768px) {
-            .gifts-grid {
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                padding: 15px;
-                gap: 12px;
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 25px 20px;
             }
             
             .header h1 {
-                font-size: 2em;
+                font-size: 2.2em;
+                margin-bottom: 10px;
+            }
+            
+            .header p {
+                font-size: 1.1em;
+            }
+            
+            .back-btn {
+                left: 20px;
+                top: 20px;
+                font-size: 1em;
+                padding: 6px 12px;
+            }
+            
+            .gifts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            .gift {
+                min-height: 280px;
+                padding: 15px;
+            }
+            
+            .gift img {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .gift h3 {
+                font-size: 1em;
+                margin-bottom: 15px;
+            }
+            
+            .choose-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            
+            #popup-content {
+                max-width: 350px;
+                padding: 30px;
+            }
+        }
+        
+        /* Mobile Large */
+        @media (max-width: 600px) {
+            .gifts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                padding: 15px;
+                gap: 12px;
             }
             
             .gift {
@@ -283,21 +414,113 @@
             }
         }
         
+        /* Mobile Small */
         @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+                margin-bottom: 8px;
+            }
+            
+            .header p {
+                font-size: 1em;
+                margin-bottom: 8px;
+            }
+            
+            .header sub {
+                font-size: 0.8em;
+                padding: 6px 12px;
+            }
+            
+            .back-btn {
+                left: 15px;
+                top: 15px;
+                font-size: 0.9em;
+                padding: 5px 10px;
+            }
+            
             .gifts-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                grid-template-columns: 1fr;
                 padding: 10px;
                 gap: 10px;
             }
             
             .gift {
-                min-height: 220px;
-                padding: 10px;
+                min-height: 200px;
+                padding: 15px;
             }
             
             .gift img {
                 width: 70px;
                 height: 70px;
+            }
+            
+            .gift h3 {
+                font-size: 0.85em;
+                margin-bottom: 12px;
+            }
+            
+            .choose-btn {
+                padding: 8px 16px;
+                font-size: 0.8em;
+            }
+            
+            #popup-content {
+                max-width: 300px;
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            #popup-content h3 {
+                font-size: 1.4em;
+                margin-bottom: 15px;
+            }
+            
+            #popup-content input {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+            
+            .popup-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .popup-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+        
+        /* Mobile Extra Small */
+        @media (max-width: 360px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+            
+            .header p {
+                font-size: 0.9em;
+            }
+            
+            .gift {
+                min-height: 180px;
+                padding: 12px;
+            }
+            
+            .gift img {
+                width: 60px;
+                height: 60px;
             }
             
             .gift h3 {
@@ -314,7 +537,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <a href="/" style="color: #f5f1eb; text-decoration: none; position: absolute; left: 30px; top: 30px; font-size: 1.2em; font-weight: 300; padding: 8px 16px; background: rgba(245, 241, 235, 0.2); border-radius: 20px; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(245, 241, 235, 0.3)'" onmouseout="this.style.background='rgba(245, 241, 235, 0.2)'">← Voltar</a>
+            <a href="/" class="back-btn">← Voltar</a>
             <h1>🎁 Lista de Presentes</h1>
             <p>Chá de Casa Nova - Escolha um presente especial para Douglas e Julia!</p>
             <sub>Dica: Aproveitem a BlackFriday dia 28/11/2025!!</sub>
@@ -357,14 +580,27 @@
         
         function openPopup(giftId) {
             currentGiftId = giftId;
-            document.getElementById("popup").style.display = "flex";
-            document.getElementById("chooseForm").action = "/choose/" + giftId;
+            const popup = document.getElementById("popup");
+            const form = document.getElementById("chooseForm");
+            const input = form.querySelector('input[name="name"]');
+            
+            popup.style.display = "flex";
+            form.action = "/choose/" + giftId;
             document.body.style.overflow = "hidden"; // Previne scroll
+            
+            // Focar no input após animação
+            setTimeout(() => {
+                input.focus();
+            }, 300);
         }
         
         function closePopup() {
-            document.getElementById("popup").style.display = "none";
+            const popup = document.getElementById("popup");
+            popup.style.display = "none";
             document.body.style.overflow = "auto"; // Restaura scroll
+            
+            // Limpar formulário
+            document.getElementById("chooseForm").reset();
         }
         
         // Fechar popup clicando fora dele
@@ -380,6 +616,39 @@
                 closePopup();
             }
         });
+        
+        // Prevenir zoom no iOS quando focar no input
+        document.addEventListener('touchstart', function(e) {
+            if (e.target.tagName === 'INPUT') {
+                e.preventDefault();
+            }
+        }, { passive: false });
+        
+        // Melhorar UX do formulário
+        document.getElementById("chooseForm").addEventListener("submit", function(e) {
+            const input = this.querySelector('input[name="name"]');
+            if (!input.value.trim()) {
+                e.preventDefault();
+                input.focus();
+                input.style.borderColor = '#e74c3c';
+                setTimeout(() => {
+                    input.style.borderColor = 'rgba(212, 196, 168, 0.5)';
+                }, 2000);
+            }
+        });
+        
+        // Registrar Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registrado com sucesso');
+                    })
+                    .catch(function(err) {
+                        console.log('Falha ao registrar ServiceWorker');
+                    });
+            });
+        }
     </script>
 </body>
 </html>

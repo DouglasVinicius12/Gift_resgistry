@@ -2,8 +2,34 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Lista de presentes para o chá de casa nova de Douglas e Julia. Escolha um presente especial!">
+    <meta name="keywords" content="chá de casa nova, presentes, lista de presentes, Douglas, Julia">
+    <meta name="author" content="Douglas e Julia">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#8b7d6b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Lista de Presentes">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lista de Presentes - Chá de Casa Nova">
+    <meta property="og:description" content="Escolha um presente especial para Douglas e Julia!">
+    <meta property="og:site_name" content="Lista de Presentes">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:title" content="Lista de Presentes - Chá de Casa Nova">
+    <meta property="twitter:description" content="Escolha um presente especial para Douglas e Julia!">
+    
     <title>Lista de Presentes - Chá de Casa Nova</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/static/manifest.json">
+    
     <style>
         * {
             margin: 0;
@@ -170,15 +196,33 @@
             color: #5a4f3f;
         }
         
+        /* Tablet */
         @media (max-width: 768px) {
-            .categories-grid {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                padding: 20px;
-                gap: 15px;
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 25px 20px;
             }
             
             .header h1 {
                 font-size: 2.5em;
+                margin-bottom: 10px;
+            }
+            
+            .header p {
+                font-size: 1.2em;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                padding: 20px;
+                gap: 15px;
             }
             
             .category-card {
@@ -192,16 +236,130 @@
             .category-name {
                 font-size: 1.3em;
             }
+            
+            .footer {
+                padding: 25px 20px;
+            }
         }
         
-        @media (max-width: 480px) {
+        /* Mobile Large */
+        @media (max-width: 600px) {
             .categories-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
                 padding: 15px;
+                gap: 12px;
+            }
+            
+            .category-card {
+                padding: 18px;
+            }
+            
+            .category-icon {
+                font-size: 2.5em;
+            }
+            
+            .category-name {
+                font-size: 1.2em;
+            }
+            
+            .category-description {
+                font-size: 1em;
+            }
+        }
+        
+        /* Mobile Small */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
             }
             
             .header h1 {
                 font-size: 2em;
+                margin-bottom: 8px;
+            }
+            
+            .header p {
+                font-size: 1em;
+                margin-bottom: 8px;
+            }
+            
+            .header sub {
+                font-size: 0.8em;
+                padding: 6px 12px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+                padding: 15px;
+                gap: 10px;
+            }
+            
+            .category-card {
+                padding: 20px;
+            }
+            
+            .category-icon {
+                font-size: 2.2em;
+            }
+            
+            .category-name {
+                font-size: 1.1em;
+            }
+            
+            .category-description {
+                font-size: 0.95em;
+            }
+            
+            .category-count {
+                font-size: 0.9em;
+                padding: 6px 15px;
+            }
+            
+            .footer {
+                padding: 20px 15px;
+            }
+            
+            .footer p {
+                font-size: 1em;
+            }
+            
+            .footer sub {
+                font-size: 0.85em;
+            }
+        }
+        
+        /* Mobile Extra Small */
+        @media (max-width: 360px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .header p {
+                font-size: 0.9em;
+            }
+            
+            .category-card {
+                padding: 15px;
+            }
+            
+            .category-icon {
+                font-size: 2em;
+            }
+            
+            .category-name {
+                font-size: 1em;
+            }
+            
+            .category-description {
+                font-size: 0.9em;
             }
         }
     </style>
@@ -230,5 +388,20 @@
             <sub>Dicas de lojas para compras: <a href="https://www.amazon.com.br" target="_blank">Amazon</a> e <a href="https://www.ferreiracosta.com" target="_blank">FerreiraCosta</a></sub>
         </div>
     </div>
+    
+    <script>
+        // Registrar Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registrado com sucesso');
+                    })
+                    .catch(function(err) {
+                        console.log('Falha ao registrar ServiceWorker');
+                    });
+            });
+        }
+    </script>
 </body>
 </html>

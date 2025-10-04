@@ -1,15 +1,39 @@
 # Lista de Presentes - Chá de Casa Nova
 
-Este é um projeto FastAPI para gerenciar uma lista de presentes para chá de casa nova.
+Este é um projeto FastAPI para gerenciar uma lista de presentes para chá de casa nova, totalmente responsivo para mobile.
 
-## Problemas Identificados e Soluções
+## 📱 Características
 
-### 1. Dependências não instaladas
-**Problema**: As dependências do Python não estão instaladas no sistema.
+- ✅ **Totalmente responsivo** para mobile, tablet e desktop
+- ✅ **PWA (Progressive Web App)** - pode ser instalado como app
+- ✅ **Interface moderna** com design elegante
+- ✅ **Otimizado para touch** em dispositivos móveis
+- ✅ **Cache inteligente** para melhor performance
 
-**Solução**: 
-1. Instale o Python 3.8+ no seu sistema
-2. Execute: `pip install -r requirements.txt`
+## 🐍 Requisitos do Sistema
+
+- **Python 3.11+** (recomendado)
+- **Windows 10/11** ou **Linux/macOS**
+- **Navegador moderno** (Chrome, Firefox, Safari, Edge)
+
+## 🚀 Instalação e Execução
+
+### Opção 1: Scripts automáticos (Recomendado)
+
+1. **Instalar Python 3.11**:
+   - Baixe do site oficial: https://www.python.org/downloads/
+   - **IMPORTANTE**: Marque "Add Python to PATH" durante a instalação
+   - Verifique a instalação: `python --version`
+
+2. **Execute o script de instalação**:
+   ```cmd
+   install.bat
+   ```
+
+3. **Execute o projeto**:
+   ```cmd
+   run.bat
+   ```
 
 ### 2. Erros de Linter no HTML
 **Problema**: O linter está interpretando templates Jinja2 como JavaScript.
@@ -46,17 +70,22 @@ Este é um projeto FastAPI para gerenciar uma lista de presentes para chá de ca
 
 ### Opção 2: Comandos manuais
 
-1. Instale as dependências:
+1. **Instale as dependências**:
 ```cmd
 python -m pip install -r requirements.txt
 ```
 
-2. Execute o servidor:
+2. **Inicialize os dados**:
 ```cmd
-uvicorn app.main:app --reload
+python -m app.seed_data
 ```
 
-3. Acesse: http://localhost:8000
+3. **Execute o servidor**:
+```cmd
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+4. **Acesse**: http://localhost:8000
 
 ## Estrutura do Projeto
 
@@ -69,9 +98,30 @@ uvicorn app.main:app --reload
 - `app/templates/index.html`: Template HTML
 - `app/static/images/`: Imagens dos presentes
 
-## Funcionalidades
+## 🎯 Funcionalidades
 
-- Listar presentes disponíveis
-- Escolher presentes (com nome da pessoa)
-- Interface web simples e responsiva
+### 📱 **Interface Responsiva**
+- **Grid adaptativo** que se ajusta a qualquer tamanho de tela
+- **Touch-friendly** - botões e elementos otimizados para mobile
+- **Popup inteligente** com animações suaves
+- **Navegação intuitiva** com botão "Voltar" responsivo
+
+### 🎁 **Gestão de Presentes**
+- **Listar presentes** disponíveis por categoria
+- **Escolher presentes** com nome da pessoa
+- **Interface visual** moderna e elegante
+- **Validação de formulários** com feedback visual
+
+### 🚀 **PWA (Progressive Web App)**
+- **Instalável** como app nativo
+- **Funciona offline** com cache inteligente
+- **Service Worker** para melhor performance
+- **Manifest** configurado para instalação
+
+### 📊 **Tecnologias Utilizadas**
+- **FastAPI 0.115.6** - Framework web moderno
+- **SQLAlchemy 2.0.36** - ORM para banco de dados
+- **Jinja2 3.1.4** - Templates HTML
+- **Uvicorn 0.32.1** - Servidor ASGI
+- **Python 3.11+** - Linguagem de programação
 
