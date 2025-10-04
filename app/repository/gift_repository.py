@@ -22,10 +22,15 @@ def create_gift(db: Session, gift: GiftCreate):
     return db_gift
 
 def choose_gift(db: Session, gift_id: int, update: GiftUpdate):
-    gift = db.query(Gift).filter(Gift.id == gift_id).first()
-    if gift and not gift.is_chosen:
-        gift.chosen_by = update.chosen_by
-        gift.is_chosen = True
-        db.commit()
-        db.refresh(gift)
-    return gift
+    try:
+        gift = db.query(Gift).filter(Gift.id == gift_id).first()
+        if gift and not gift.is_chosen:
+            gift.chosen_by = update.chosen_by
+            gift.is_chosen = True
+            db.commit()
+            db.refresh(gift)
+            return True
+        return False
+    except Exception as e:
+        db.rollback()
+        raise e

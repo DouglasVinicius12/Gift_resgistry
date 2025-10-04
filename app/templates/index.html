@@ -599,8 +599,19 @@
             popup.style.display = "none";
             document.body.style.overflow = "auto"; // Restaura scroll
             
-            // Limpar formulário
+            // Limpar formulário e indicadores
             document.getElementById("chooseForm").reset();
+            const loadingIndicator = document.getElementById('loading-indicator');
+            if (loadingIndicator) {
+                loadingIndicator.remove();
+            }
+            
+            // Restaurar botão
+            const submitBtn = document.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.innerHTML = 'Confirmar';
+                submitBtn.disabled = false;
+            }
         }
         
         // Fechar popup clicando fora dele
@@ -627,6 +638,8 @@
         // Melhorar UX do formulário
         document.getElementById("chooseForm").addEventListener("submit", function(e) {
             const input = this.querySelector('input[name="name"]');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            
             if (!input.value.trim()) {
                 e.preventDefault();
                 input.focus();
@@ -634,7 +647,50 @@
                 setTimeout(() => {
                     input.style.borderColor = 'rgba(212, 196, 168, 0.5)';
                 }, 2000);
+                return;
             }
+            
+            // Mostrar loading
+            submitBtn.innerHTML = '⏳ Processando...';
+            submitBtn.disabled = true;
+            
+            // Adicionar indicador visual
+            const popup = document.getElementById("popup");
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'loading-indicator';
+            loadingDiv.innerHTML = '⏳ Salvando sua escolha...';
+            loadingDiv.style.cssText = 'text-align: center; margin-top: 10px; color: #8b7d6b; font-weight: 500;';
+            popup.querySelector('#popup-content').appendChild(loadingDiv);
+        });
+        
+        // Função para verificar status dos presentes
+        function checkGiftStatus(giftId) {
+            fetch(`/api/gift/${giftId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.is_chosen) {
+                        // Atualizar interface para mostrar que foi escolhido
+                        const giftElement = document.querySelector(`[onclick="openPopup(${giftId})"]`);
+                        if (giftElement) {
+                            giftElement.innerHTML = '✅ Já Escolhido';
+                            giftElement.disabled = true;
+                            giftElement.style.background = 'linear-gradient(135deg, #d4c4a8, #c4b299)';
+                            giftElement.style.cursor = 'not-allowed';
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro ao verificar status do presente:', error);
+                });
+        }
+        
+        // Verificar status de todos os presentes ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            const giftButtons = document.querySelectorAll('.choose-btn');
+            giftButtons.forEach(button => {
+                const giftId = button.getAttribute('onclick').match(/\d+/)[0];
+                checkGiftStatus(giftId);
+            });
         });
         
         // Registrar Service Worker para PWA
