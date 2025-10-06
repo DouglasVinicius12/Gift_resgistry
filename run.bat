@@ -9,6 +9,9 @@ echo.
 echo Instalando dependencias...
 pip install -r requirements.txt
 echo.
+echo Criando backup do banco de dados...
+python -m app.backup create
+echo.
 echo Inicializando dados de exemplo...
 python -m app.seed_data
 echo.

@@ -4,8 +4,7 @@ from app.models.gift import Gift
 from app.models.category import Category
 from app.db import Base
 
-# Recriar as tabelas
-Base.metadata.drop_all(bind=engine)
+# Criar as tabelas apenas se não existirem
 Base.metadata.create_all(bind=engine)
 
 def seed_data():
@@ -93,11 +92,17 @@ def seed_data():
     }
     
     try:
-        # Limpar dados existentes
-        db.query(Gift).delete()
-        db.query(Category).delete()
-        db.commit()
-        print("Dados antigos removidos.")
+        # Verificar se já existem dados
+        existing_categories = db.query(Category).count()
+        existing_gifts = db.query(Gift).count()
+        
+        if existing_categories > 0 or existing_gifts > 0:
+            print(f"⚠️ ATENÇÃO: Já existem {existing_categories} categorias e {existing_gifts} presentes no banco!")
+            print("Para preservar os dados existentes, não vou recriar os dados.")
+            print("Se você quiser recriar os dados, delete o arquivo gifts.db primeiro.")
+            return
+        
+        print("📝 Inicializando dados pela primeira vez...")
         
         # Criar categorias
         category_map = {}
@@ -112,7 +117,7 @@ def seed_data():
             category_map[cat_data["name"]] = category.id
         
         db.commit()
-        print(f"Criadas {len(categories)} categorias.")
+        print(f"✅ Criadas {len(categories)} categorias.")
         
         # Adicionar presentes por categoria
         total_gifts = 0
@@ -127,7 +132,8 @@ def seed_data():
                 total_gifts += 1
         
         db.commit()
-        print(f"Adicionados {total_gifts} presentes organizados por categoria!")
+        print(f"✅ Adicionados {total_gifts} presentes organizados por categoria!")
+        print("🎉 Dados inicializados com sucesso!")
         
     except Exception as e:
         print(f"Erro ao adicionar dados: {e}")
