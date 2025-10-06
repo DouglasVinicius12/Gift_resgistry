@@ -89,18 +89,18 @@
         
         .categories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            padding: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
             background: linear-gradient(145deg, #faf8f5, #f5f1eb);
         }
         
         .category-card {
             background: linear-gradient(145deg, #ffffff, #faf8f5);
-            border-radius: 20px;
-            padding: 35px;
+            border-radius: 18px;
+            padding: 25px;
             text-align: center;
-            box-shadow: 0 12px 35px rgba(139, 125, 107, 0.1);
+            box-shadow: 0 10px 30px rgba(139, 125, 107, 0.1);
             transition: all 0.4s ease;
             border: 2px solid rgba(212, 196, 168, 0.2);
             cursor: pointer;
@@ -108,6 +108,10 @@
             color: inherit;
             position: relative;
             overflow: hidden;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
         
         .category-card::before {
@@ -133,24 +137,28 @@
         }
         
         .category-icon {
-            font-size: 4em;
-            margin-bottom: 20px;
+            font-size: 3.5em;
+            margin-bottom: 15px;
             display: block;
         }
         
         .category-name {
-            font-size: 1.6em;
+            font-size: 1.4em;
             font-weight: 500;
             color: #5a4f3f;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             letter-spacing: 0.5px;
         }
         
         .category-description {
             color: #8b7d6b;
-            font-size: 1.1em;
-            line-height: 1.5;
+            font-size: 1em;
+            line-height: 1.4;
             font-weight: 300;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .category-count {
@@ -220,21 +228,26 @@
             }
             
             .categories-grid {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
                 padding: 20px;
                 gap: 15px;
             }
             
             .category-card {
                 padding: 20px;
+                min-height: 180px;
             }
             
             .category-icon {
-                font-size: 3em;
+                font-size: 2.8em;
             }
             
             .category-name {
-                font-size: 1.3em;
+                font-size: 1.2em;
+            }
+            
+            .category-description {
+                font-size: 0.95em;
             }
             
             .footer {
@@ -245,25 +258,26 @@
         /* Mobile Large */
         @media (max-width: 600px) {
             .categories-grid {
-                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
                 padding: 15px;
                 gap: 12px;
             }
             
             .category-card {
                 padding: 18px;
+                min-height: 160px;
             }
             
             .category-icon {
-                font-size: 2.5em;
+                font-size: 2.2em;
             }
             
             .category-name {
-                font-size: 1.2em;
+                font-size: 1.1em;
             }
             
             .category-description {
-                font-size: 1em;
+                font-size: 0.9em;
             }
         }
         
@@ -297,30 +311,31 @@
             }
             
             .categories-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
                 padding: 15px;
                 gap: 10px;
             }
             
             .category-card {
-                padding: 20px;
+                padding: 15px;
+                min-height: 140px;
             }
             
             .category-icon {
-                font-size: 2.2em;
+                font-size: 2em;
             }
             
             .category-name {
-                font-size: 1.1em;
+                font-size: 1em;
             }
             
             .category-description {
-                font-size: 0.95em;
+                font-size: 0.85em;
             }
             
             .category-count {
-                font-size: 0.9em;
-                padding: 6px 15px;
+                font-size: 0.85em;
+                padding: 6px 12px;
             }
             
             .footer {
@@ -346,20 +361,31 @@
                 font-size: 0.9em;
             }
             
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
             .category-card {
-                padding: 15px;
+                padding: 12px;
+                min-height: 120px;
             }
             
             .category-icon {
-                font-size: 2em;
+                font-size: 1.8em;
             }
             
             .category-name {
-                font-size: 1em;
+                font-size: 0.95em;
             }
             
             .category-description {
-                font-size: 0.9em;
+                font-size: 0.8em;
+            }
+            
+            .category-count {
+                font-size: 0.8em;
+                padding: 5px 10px;
             }
         }
     </style>
@@ -375,9 +401,9 @@
         <div class="categories-grid">
             {% for category in categories %}
             <a href="/categoria/{{ category.id }}" class="category-card">
-                <span class="category-icon">{{ category.icon }}</span>
+                <span class="category-icon">{{ category.icon or '🎁' }}</span>
                 <div class="category-name">{{ category.name }}</div>
-                <div class="category-description">{{ category.description }}</div>
+                <div class="category-description">{{ category.description or 'Categoria de presentes' }}</div>
                 <div class="category-count">{{ category.gifts_count }} itens</div>
             </a>
             {% endfor %}
