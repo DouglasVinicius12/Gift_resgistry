@@ -7,6 +7,7 @@ import logging
 from app.db import SessionLocal
 from app.services import gift_services, category_services
 from app.schemas.gift_schema import GiftUpdate
+from app.audit_log import log_gift_choice, log_system_event
 
 # Configurar logging
 logging.basicConfig(level=logging.INFO)
@@ -69,9 +70,13 @@ def choose_gift(gift_id: int, name: str = Form(...), db: Session = Depends(get_d
         
         if result:
             logger.info(f"Presente {gift_id} escolhido com sucesso por {name}")
+            # Log de auditoria
+            log_gift_choice(gift_id, gift.name, name, True)
             return RedirectResponse("/", status_code=303)
         else:
             logger.error(f"Falha ao escolher presente {gift_id}")
+            # Log de auditoria para falha
+            log_gift_choice(gift_id, gift.name, name, False)
             raise HTTPException(status_code=500, detail="Erro interno do servidor")
             
     except HTTPException:
