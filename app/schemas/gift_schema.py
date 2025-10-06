@@ -18,4 +18,4 @@ class GiftResponse(GiftBase):
     is_chosen: bool
 
     class Config:
-        orm_mode = True
+        from_attributes = True
