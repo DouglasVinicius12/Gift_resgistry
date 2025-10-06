@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from app.models.gift import Gift
 from app.schemas.gift_schema import GiftCreate, GiftUpdate
+from app.csv_backup import csv_backup
 
 def get_all(db: Session):
     return db.query(Gift).all()
@@ -29,6 +30,10 @@ def choose_gift(db: Session, gift_id: int, update: GiftUpdate):
             gift.is_chosen = True
             db.commit()
             db.refresh(gift)
+            
+            # Fazer backup automático após escolha
+            csv_backup.auto_backup()
+            
             return True
         return False
     except Exception as e:

@@ -9,11 +9,16 @@ echo.
 echo Instalando dependencias...
 pip install -r requirements.txt
 echo.
-echo Criando backup do banco de dados...
-python -m app.backup create
-echo.
 echo Inicializando dados de exemplo...
 python -m app.seed_data
+echo.
+echo ========================================
+echo   SISTEMA DE BACKUP AUTOMATICO ATIVO
+echo ========================================
+echo Os dados sao salvos automaticamente em CSV
+echo sempre que alguem escolhe um presente.
+echo Arquivos: gifts_backup.csv e categories_backup.csv
+echo ========================================
 echo.
 echo ========================================
 echo   Servidor iniciado com sucesso!
